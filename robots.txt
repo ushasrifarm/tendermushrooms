@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ushasrifarm.github.io/tendermushrooms/sitemap.xml
