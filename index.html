@@ -132,35 +132,59 @@
 }
 </script>
 <style>
-:root{--forest:#12452a;--forest2:#0a2a19;--green:#1f7a3a;--lime:#cfe56a;--soft:#f2f6ee;--line:#e0e8da;--cream:#f7f8f2;--ink:#14241a;--muted:#56665b;--serif:'Fraunces',Georgia,serif;--disp:'Bricolage Grotesque',var(--sans);--sans:'Plus Jakarta Sans','Figtree',system-ui,sans-serif}
+:root{--forest:#12452a;--forest2:#0a2a19;--green:#1f7a3a;--lime:#cfe56a;--soft:#f3f6ef;--line:#dfe6d8;--cream:#f7f8f2;--ink:#14241a;--muted:#55655a;--gold:#e0a82e;--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans','Figtree',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font:400 1.02rem/1.7 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:3px solid #e0a82e;outline-offset:3px}
-h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
-#hero h2,#hero h3{font-family:var(--serif);font-weight:500}
-h2{font-size:clamp(1.9rem,3.8vw,2.9rem);margin-bottom:1rem}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4rem)}h2{font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:.8rem}
 .wrap{width:min(1180px,90%);margin-inline:auto}
-section{padding:clamp(4rem,8vw,6.5rem) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.6rem;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s,color .2s;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.btn-main,.btn-dark{background:var(--green);color:#fff}
-.btn-light{background:#fff;color:var(--forest)}
-.btn-line{border-color:rgba(255,255,255,.5);color:#fff}
-.btn-wa{background:var(--lime);color:var(--forest2)}
-.btn-out{border-color:var(--green);color:var(--green)}
-.btn-out:hover{background:var(--green);color:#fff}
-.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
-/* floating menu */
-header{position:fixed;inset:12px 0 auto;z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 .6rem 0 1.5rem;border-radius:999px;background:rgba(10,42,25,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
-.brand{font:800 1.25rem var(--disp);text-decoration:none}
-.nav ul{display:flex;gap:.2rem;list-style:none;padding:0}
+section{padding:clamp(3.5rem,7vw,5.5rem) 0}.alt{background:var(--soft)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.8rem}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:1.6rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.5rem;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-main{background:var(--green);color:#fff}.btn-main:hover{background:var(--forest)}
+.btn-out{border-color:var(--green);color:var(--green);background:#fff}.btn-out:hover{background:var(--green);color:#fff}
+.btn-light{background:#fff;color:var(--forest)}.btn-line{border-color:rgba(255,255,255,.6);color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--forest);text-decoration:none}
+.nav ul{display:flex;gap:.2rem;list-style:none;padding:0;align-items:center}
 .nav ul a{display:block;text-decoration:none;font-weight:600;font-size:.93rem;padding:.45rem .9rem;border-radius:99px}
-.nav ul a:hover{background:var(--lime);color:var(--forest2)}
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;padding:0 .8rem;cursor:pointer}
-@media(max-width:880px){.burger{display:block}.nav ul{position:absolute;inset:70px 0 auto;flex-direction:column;background:var(--forest2);border-radius:24px;padding:.8rem;display:none}.nav ul.open{display:flex}}
+.nav ul a:hover{background:var(--soft)}.nav ul a.btn{color:#fff;padding:.5rem 1.2rem;min-height:0}.nav ul a.btn:hover{background:var(--forest)}
+.burger{display:none;background:none;border:0;color:var(--forest);font-size:1.7rem;padding:0 .6rem;cursor:pointer}
+@media(max-width:880px){.burger{display:block}.nav ul{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:.8rem 5%;display:none}.nav ul.open{display:flex}}
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.hgrid>img{width:100%;aspect-ratio:4/5;max-height:600px;object-fit:cover;border-radius:22px}
+.lead{color:var(--muted);font-size:1.12rem;margin-top:1.1rem;max-width:50ch}
+.stats{list-style:none;padding:0;display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--forest)}.stats li{font-size:.88rem;color:var(--muted);line-height:1.35}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:3rem}.prod.rev>img{order:2}
+.prod>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.prod h3{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.6rem}.prod p{color:var(--muted)}
+.price{display:inline-block;background:var(--forest);color:#fff;padding:.3rem 1rem;border-radius:99px;font-weight:700;margin-bottom:.9rem}
+.ticks{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.4rem}.ticks li{padding-left:1.7rem;position:relative}.ticks li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:800}
+#koli{padding:2rem 0}.koli{display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:1rem 1.3rem;background:var(--soft)}
+.koli img{width:92px;height:92px;object-fit:cover;border-radius:14px}.koli div{flex:1;min-width:220px}.koli h3{font-size:1.25rem}.koli p{color:var(--muted);font-size:.95rem}
+.ctrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ctrack::-webkit-scrollbar{display:none}
+.ctrack img{height:clamp(260px,50vh,420px);width:auto;border-radius:14px;scroll-snap-align:start;flex:none}
+.cbtns{display:flex;gap:.6rem;margin-top:1rem}.cbtns button{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);font-size:1.2rem;cursor:pointer}.cbtns button:hover{background:var(--green);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.two p+p{margin-top:1rem}
+.facts{list-style:none;padding:0;display:grid;gap:.8rem}.facts li{border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;background:#fff;color:var(--muted);font-size:.95rem}.facts b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin-top:1rem}.chips li{border:1px solid var(--line);background:#fff;padding:.3rem .9rem;border-radius:99px;font-size:.9rem}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-top:1.6rem}
+.why div{border:1px solid var(--line);border-radius:16px;padding:1.3rem;background:#fff}.why h3{font-size:1.15rem;margin-bottom:.4rem}.why p{color:var(--muted);font-size:.95rem}
+.lines{list-style:none;padding:0;margin-top:.8rem}.lines li{margin:.2rem 0}.lines a{color:var(--green);font-weight:600}
+.map{min-height:360px;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:1rem;background:var(--soft)}.map iframe{width:100%;height:100%;min-height:360px;border:0}
+#feedback{background:var(--forest);color:#fff;text-align:center}#feedback p{opacity:.9;max-width:52ch;margin:0 auto 1.4rem}
+footer{background:var(--forest2);color:#e9efe6;padding:3.5rem 0 2rem}footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{font-size:1.1rem;margin-bottom:.6rem}footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1}
+.copy{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;font-size:.9rem}
+@media(max-width:820px){.hgrid,.prod,.two{grid-template-columns:1fr;gap:1.6rem}.prod.rev>img{order:0}.hgrid>img{aspect-ratio:4/3}footer .grid{grid-template-columns:1fr}}
+
 /* hero: scroll-controlled story */
 #hero{height:calc(100vh + 20.4*38vh);padding:0;background:#10281d;color:var(--cream)}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -224,96 +248,7 @@ header{position:fixed;inset:12px 0 auto;z-index:50}
 .static .nut li{opacity:1!important;transform:none!important}.static .nut li i{display:none}
 .static .sart{display:flex;gap:1.5rem;margin-top:1.5rem}.static .sart svg{width:min(40%,220px);height:auto;aspect-ratio:5/4}
 .static .nut ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-
-#map,.lines{scroll-margin-top:92px}
-
-/* cover: the photo's own backdrop colour makes the mushroom look cut out */
-#banner{position:relative;overflow:hidden;background:#e8e7e8;min-height:max(760px,100svh);padding:104px 0 2.5rem;display:flex;flex-direction:column;text-align:center}
-#banner h1{position:relative;z-index:2;font:800 clamp(3.4rem,17.5vw,17rem)/.86 var(--disp);letter-spacing:-.065em;color:var(--forest);white-space:nowrap}
-#banner h1 span{display:block;font-size:.34em;letter-spacing:-.03em;line-height:1.1}
-.hero-pic{height:auto;width:min(640px,96%);margin:-4vw auto 0;display:block;position:relative;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.94)}}
-.foot{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;text-align:left;margin-top:auto;position:relative}
-.lead{font:700 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--disp);max-width:15ch}
-.foot>div:last-child{justify-self:end;max-width:42ch}.foot .cta{margin-top:1.2rem}
-@media(min-width:900px){.hero-pic{margin-bottom:-90px;width:min(600px,46%,66svh)}.foot>div{max-width:300px}}
-@media(max-width:700px){#banner h1{margin-top:1rem}.hero-pic{margin-top:0}.foot{grid-template-columns:1fr;text-align:center;gap:1rem}.lead{margin:auto}.foot .cta{justify-content:center}}
-@media(min-width:900px){#banner{height:max(700px,100svh);min-height:0;padding-bottom:0}#banner h1{font-size:min(17.5vw,26svh)}.hero-pic{margin:-3svh auto 0;width:min(600px,44vw,calc(100svh - 320px))}.foot{position:absolute;left:0;right:0;bottom:2.5rem;z-index:3}.foot>div{max-width:300px}}
-.ticker{overflow:hidden;background:var(--forest);color:var(--lime);padding:1.1rem 0;white-space:nowrap;font:700 clamp(1.4rem,3vw,2.4rem) var(--disp)}
-.ticker div{display:inline-block;animation:run 24s linear infinite}.ticker span{margin:0 1.4rem}.ticker span::after{content:'✳';margin-left:2.8rem;color:#fff}
-@keyframes run{to{transform:translateX(-50%)}}
-h2{font-size:clamp(2.6rem,6.5vw,6rem);line-height:.98;letter-spacing:-.045em;margin-bottom:1.4rem}
-/* products: full panels that stack as you scroll */
-#products>.wrap>p{font-size:1.2rem;max-width:44ch}
-.pgrid{margin-top:3rem}
-.card{position:sticky;top:96px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr auto auto auto 1fr;height:min(600px,calc(100svh - 130px));border-radius:36px;overflow:hidden;margin-bottom:14vh;background:var(--forest);color:#fff;box-shadow:0 -18px 50px -25px rgba(0,0,0,.45)}
-.card:nth-child(2){top:112px;background:var(--lime);color:var(--forest2)}
-.card:nth-child(3){top:128px;background:#8f3120;margin-bottom:0}
-.product-img{grid-row:1/-1;grid-column:1;width:100%;height:100%;min-height:0;object-fit:cover}
-.card h3{grid-area:2/2;font-size:clamp(2.2rem,4.5vw,4.2rem);line-height:1;margin:0 3rem 1.2rem}
-.card p{grid-area:3/2;margin:0 3rem 2rem;font-size:1.15rem;max-width:36ch}
-.card .btn{grid-area:4/2;justify-self:start;align-self:start!important;margin:0 3rem}
-.card .btn-out{border-color:currentColor;color:inherit}
-@media(max-width:760px){.card{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto auto auto;padding-bottom:1.5rem;height:calc(100svh - 150px)}.product-img{grid-row:1;margin-bottom:1.2rem}.card h3{grid-area:2/1;margin:0 1.4rem .6rem;font-size:2rem}.card p{grid-area:3/1;margin:0 1.4rem 1rem;font-size:1rem}.card .btn{grid-area:4/1;margin:0 1.4rem}}
-/* about */
-#about{background:#fff}
-#about .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-.pic{position:sticky;top:110px;border-radius:999px 999px 36px 36px;overflow:hidden;background:#e8e7e8}.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
-#about p{font-size:1.15rem}#about p+p{margin-top:1.2rem}
-.facts{list-style:none;padding:0;margin-top:2.5rem}
-.facts li{border-top:1px solid var(--forest);padding:1.4rem 0;color:var(--muted)}
-.facts b{display:block;color:var(--forest);font:700 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--disp)}
-@media(max-width:820px){#about .grid{grid-template-columns:1fr}.pic{position:static}}
-.seo-content{width:100%;padding:clamp(4rem,9vw,8rem) 5%;background:var(--lime);display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;color:var(--forest2)}
-.seo-content h2{font-size:clamp(2.4rem,5vw,4.6rem)}
-.seo-content h2+p+p{font:800 clamp(1.5rem,2.8vw,2.4rem)/1.2 var(--disp);margin-top:2rem}
-.box{background:#fff;border-radius:28px;padding:2rem}.box+.box{margin-top:1.2rem}.box h3{margin-bottom:.7rem;font-size:1.4rem}
-@media(max-width:820px){.seo-content{grid-template-columns:1fr;gap:2rem}}
-/* why: big rows that fill on hover */
-#why{background:var(--forest2);color:#fff}
-.why{margin-top:2.5rem}.why>div{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;padding:2rem 1.2rem;border-top:1px solid rgba(255,255,255,.2);transition:background .3s,color .3s}
-.why>div:hover{background:var(--lime);color:var(--forest2)}
-.why h3{font-size:clamp(1.6rem,3.4vw,3rem)}
-@media(max-width:700px){.why>div{grid-template-columns:1fr;gap:.4rem}}
-#contact .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
-.lines{list-style:none;padding:0;margin-top:1.2rem;font-size:1.2rem}
-#contact .btn-light{border-color:var(--forest)}#contact .btn-wa{background:var(--forest);color:#fff}
-.map{min-height:440px;border-radius:36px;overflow:hidden;background:var(--soft);display:grid;place-content:center;text-align:center}.map iframe{width:100%;height:100%;min-height:440px;border:0}
-@media(max-width:820px){#contact .grid{grid-template-columns:1fr}}
-#feedback{background:#8f3120;color:#fff;text-align:center}#feedback p{max-width:44ch;margin:0 auto 2rem;font-size:1.15rem}#feedback .btn{background:#fff;color:#8f3120}
-footer{background:var(--forest2);color:#d3ddd5;padding:4rem 0 6rem;overflow:hidden}
-footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}footer ul{list-style:none;padding:0}footer a{text-decoration:none}footer h3{color:#fff;margin-bottom:.8rem}
-@media(max-width:700px){footer .grid{grid-template-columns:1fr}}
-.copy{margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem}
 .wa-float{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;width:58px;height:58px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}.wa-float svg{width:30px;height:30px;fill:#fff}
-.static #intro::before{display:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* blended look: one background, no borders, boxes or shadows */
-body,#about,#products,.card,.card:nth-child(n),.seo-content,.box,#why,#contact,#feedback,.pic,.map{background:#e8e7e8;color:var(--ink);border:0;border-radius:0;box-shadow:none}
-.card:nth-child(n){position:static;margin:0 0 2rem;height:min(560px,80svh)}
-.card:nth-child(even){grid-template-columns:1fr 1.15fr}.card:nth-child(even) .product-img{grid-column:2}.card:nth-child(even) :is(h3,p,.btn){grid-column:1}
-.card:hover{transform:none}.card h3{color:var(--forest)}
-.product-img,.pic img{-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent)}
-@media(max-width:760px){.card:nth-child(n){grid-template-columns:100%;height:auto}.card:nth-child(n) :is(.product-img,h3,p,.btn){grid-column:1}.card .product-img{height:320px}}
-section{padding-block:clamp(3rem,6vw,5rem)}#banner{padding-top:104px}
-.box{padding:0}.box+.box{margin-top:2rem}.facts li,.why>div,.copy{border:0}.why>div{padding-block:1.1rem}.why>div:hover{background:none;color:var(--green)}
-.why h3{color:var(--forest)}
-.btn{border:0}.btn-out,.btn-light,#contact .btn-light{background:rgba(31,122,58,.12);color:var(--forest)}
-.ticker{background:#e8e7e8;color:var(--forest)}.ticker span::after{color:var(--green)}
-header{inset:0 0 auto;padding-bottom:18px;background:linear-gradient(#e8e7e8 65%,transparent)}
-.nav{background:none;border-radius:0;color:var(--forest);backdrop-filter:none;-webkit-backdrop-filter:none}.burger{color:var(--forest)}
-@media(max-width:880px){.nav ul{background:#e8e7e8;border-radius:0}}
-.map iframe{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
-#hero{position:relative}.track{-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
-#hero::before,#hero::after{content:'';position:absolute;left:0;right:0;height:180px;z-index:4;pointer-events:none}
-#hero::before{top:0;background:linear-gradient(#e8e7e8,transparent)}#hero::after{bottom:0;background:linear-gradient(transparent,var(--forest2))}
-/* photo slider */
-#gallery{padding-inline:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.track{display:flex;width:max-content;animation:slide var(--t,40s) linear infinite}.track:hover{animation-play-state:paused}
-.track img{width:auto;height:clamp(320px,62vh,520px);object-fit:cover;margin-right:8px}
-@keyframes slide{from{transform:translateX(-50%)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){#gallery{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -326,164 +261,72 @@ header{inset:0 0 auto;padding-bottom:18px;background:linear-gradient(#e8e7e8 65%
 <header id="top"><div class="wrap nav">
 <a class="brand" href="#banner" aria-label="USHASRI Farms home">USHASRI Farms</a>
 <button class="burger" aria-label="Open menu" aria-expanded="false" id="burger">&#9776;</button>
-<!-- To add future pages, add a new <li> here -->
 <ul id="menu">
-<li><a href="#banner" data-home>Home</a></li><li><a href="#about">About</a></li><li><a href="#products">Products</a></li><li><a href="#contact">Contact</a></li><li><a href="#map">Visit Us</a></li><li><a data-feedback href="#feedback" target="_blank" rel="noopener">Feedback</a></li>
+<li><a href="#banner" data-home>Home</a></li><li><a href="#products">Products</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a data-feedback href="#feedback" target="_blank" rel="noopener">Feedback</a></li><li><a class="btn btn-main" data-wa href="https://wa.me/917353465926">Order now</a></li>
 </ul></div></header>
 
 <main>
-<section id="banner">
-<h1>USHASRI <span>Farms</span></h1>
-<img class="hero-pic" src="oyster_mushroom_cluster.png" width="1024" height="1024" alt="Oyster mushroom cluster">
-<div class="wrap foot">
-<div><p class="lead">Tender Mushrooms. Pure &bull; Premium &bull; Organic.</p></div>
-<div><p>Pure, premium, organic values. Fresh oyster mushrooms grown with care, plus mushroom spawn and Nati Koli, sold straight from our farm.</p><div class="cta"><a class="btn btn-main" href="#products">Explore Products</a><a class="btn btn-out" data-wa href="https://wa.me/917353465926">Order Now</a></div></div>
-</div>
-</section>
-<div class="ticker" aria-hidden="true"><div><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span><span>Oyster mushrooms</span><span>Mushroom spawn</span><span>Nati Koli</span></div></div>
-<section id="about"><div class="wrap grid">
-<div class="pic"><img src="assets/oyster-mushroom-2.jpg" loading="lazy" alt="Oyster mushroom gills" style="object-fit:cover"></div>
-<div><h2>A farm built around freshness</h2>
-<p>USHASRI Farms grows oyster mushrooms the natural way, with attention at every stage from spawn to harvest. Our focus is simple: tender, fresh mushrooms of consistent quality.</p>
-<p>Alongside mushrooms, we supply mushroom spawn for people who want to start their own cultivation, and pure Nati Koli, the native country chicken. You deal directly with the farm, and that trust is what we work to earn.</p>
-<ul class="facts"><li><b>Natural farming approach</b>Careful, hands-on cultivation.</li><li><b>Oyster mushroom focus</b>Our main crop and our pride.</li><li><b>Quality and freshness</b>Harvested and supplied fresh.</li><li><b>Customer trust</b>Direct conversation, honest answers.</li></ul></div>
+<section id="banner"><div class="wrap hgrid">
+<div><p class="eyebrow">Maraliga, Maddur &bull; Karnataka</p>
+<h1>Fresh oyster mushrooms &amp; quality mushroom spawn</h1>
+<p class="lead">Tender, organically grown oyster mushrooms, and spawn for anyone who wants to start their own cultivation. Sold straight from USHASRI Farms.</p>
+<div class="cta"><a class="btn btn-main" data-wa href="https://wa.me/917353465926">Order on WhatsApp</a><a class="btn btn-out" href="#products">Explore products</a></div>
+<ul class="stats"><li><b>&#8377;150</b>Spawn, per bottle or bag</li><li><b>10</b>Towns we serve</li><li><b>Direct</b>From the farm, no middlemen</li></ul></div>
+<img src="assets/farm-oyster-harvest.jpg" width="960" height="1280" alt="Freshly harvested oyster mushrooms at USHASRI Farms">
 </div></section>
 
-<section id="gallery" aria-label="Photos from the farm"><div class="track" id="track"></div></section>
+<section id="products" class="alt"><div class="wrap">
+<p class="eyebrow">Our products</p><h2>Grown here, supplied fresh</h2>
+<p class="sub">Message us for current availability and pricing.</p>
+<article class="prod"><img src="assets/farm-oyster-closeup.jpg" loading="lazy" alt="Fresh oyster mushroom caps">
+<div><h3>Oyster mushrooms</h3><p>Our main crop. Soft texture, mild flavour, harvested fresh and grown with natural farming values.</p>
+<ul class="ticks"><li>Harvested and supplied fresh</li><li>Tender caps, mild taste</li><li>Great for curries, stir-fries and soups</li></ul>
+<div class="cta"><a class="btn btn-main" data-wa data-msg="Hello USHASRI Farms, I would like to order oyster mushrooms." href="https://wa.me/917353465926">Order fresh mushrooms</a></div></div></article>
+<article class="prod rev"><img src="assets/farm-spawn-bags.jpg" loading="lazy" alt="Mushroom spawn bags ready for cultivation">
+<div><span class="price">&#8377;150 per bottle or bag</span><h3>Mushroom spawn</h3><p>Quality oyster mushroom spawn for beginners and experienced growers, whether you grow at home or on your own farm.</p>
+<ul class="ticks"><li>Fully colonised, ready to use</li><li>Suitable for home and farm cultivation</li><li>Guidance available on WhatsApp</li></ul>
+<div class="cta"><a class="btn btn-main" data-wa data-msg="Hello USHASRI Farms, I would like to enquire about mushroom spawn." href="https://wa.me/917353465926">Enquire about spawn</a></div></div></article>
+</div></section>
 
-<section id="products">
-  <div class="wrap">
+<section id="koli"><div class="wrap"><div class="koli"><img src="assets/nati-koli.jpg" loading="lazy" alt="Nati Koli native country chicken">
+<div><h3>Also from the farm: Nati Koli</h3><p>Pure native country chicken, available directly from the farm.</p></div>
+<a class="btn btn-out" data-wa data-msg="Hello USHASRI Farms, I would like to enquire about Nati Koli." href="https://wa.me/917353465926">Enquire</a></div></div></section>
 
-    <h2>Our products</h2>
-    <p>Three things we grow and supply. Message us for current availability and pricing.</p>
+<section id="gallery" aria-label="Photos from the farm"><div class="wrap">
+<p class="eyebrow">Gallery</p><h2>Photos from the farm</h2>
+<div class="ctrack" id="track" tabindex="0"></div>
+<div class="cbtns"><button id="prev" aria-label="Previous photo">&larr;</button><button id="next" aria-label="Next photo">&rarr;</button></div>
+</div></section>
 
-    <div class="pgrid">
+<section id="about" class="alt"><div class="wrap two">
+<div><p class="eyebrow">About us</p><h2>A farm built around freshness</h2>
+<p>USHASRI Farms grows oyster mushrooms the natural way, with attention at every stage from spawn to harvest. Our focus is simple: tender, fresh mushrooms of consistent quality.</p>
+<p>We are an oyster mushroom spawn supplier in Karnataka. Spawn is &#8377;150 per bottle or bag. Contact us for availability and orders.</p>
+<ul class="chips" aria-label="Areas we serve"><li>Maddur</li><li>Maraliga</li><li>Mandya</li><li>Nagamangala</li><li>Koppa</li><li>Besagarahalli</li><li>KM Doddi</li><li>Channapatna</li><li>Ramanagara</li><li>Mysuru</li></ul></div>
+<ul class="facts"><li><b>Natural farming approach</b>Careful, hands-on cultivation.</li><li><b>Oyster mushroom focus</b>Our main crop and our pride.</li><li><b>Quality and freshness</b>Harvested and supplied fresh.</li><li><b>Customer trust</b>Direct conversation, honest answers.</li></ul>
+</div></section>
 
-      <!-- Oyster Mushrooms -->
-      <article class="card main">
-
-        <img src="assets/oyster-mushroom-1.jpg"
-             alt="Fresh oyster mushrooms from USHASRI Farms"
-             class="product-img">
-
-        <h3>Oyster mushrooms</h3>
-
-        <p>Fresh, tender oyster mushrooms: our main crop. Soft texture, mild flavour, and grown with natural farming values.</p>
-
-        <a class="btn btn-light"
-           data-wa
-           data-msg="Hello USHASRI Farms, I would like to order oyster mushrooms."
-           href="https://wa.me/917353465926"
-           style="align-self:flex-start">
-           Order on WhatsApp
-        </a>
-
-      </article>
-
-      <!-- Mushroom Spawn -->
-      <article class="card">
-
-        <img src="assets/mushroom-spawn.jpg"
-             alt="Mushroom spawn for cultivation"
-             class="product-img">
-
-        <h3>Mushroom spawn</h3>
-
-        <p>Spawn for anyone who wants to cultivate mushrooms at home or on their own farm.</p>
-
-        <a class="btn btn-out"
-           data-wa
-           data-msg="Hello USHASRI Farms, I would like to enquire about mushroom spawn."
-           href="https://wa.me/917353465926"
-           style="align-self:flex-start">
-           Enquire
-        </a>
-
-      </article>
-
-      <!-- Nati Koli -->
-      <article class="card">
-
-        <img src="assets/nati-koli.jpg"
-             alt="Native Nati Koli country chicken"
-             class="product-img">
-
-        <h3>Nati Koli</h3>
-
-        <p>Pure native country chicken (Nati Koli), available directly from the farm.</p>
-
-        <a class="btn btn-out"
-           data-wa
-           data-msg="Hello USHASRI Farms, I would like to enquire about Nati Koli."
-           href="https://wa.me/917353465926"
-           style="align-self:flex-start">
-           Enquire
-        </a>
-
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="seo-content">
-  <div><h2>Oyster Mushroom Spawn Supplier in Karnataka</h2>
-
-  <p>
-    USHASRI Farms supplies quality oyster mushroom
-    spawn for mushroom cultivation. Our mushroom
-    spawn is available for beginners and experienced
-    mushroom growers looking to start or expand
-    their cultivation.
-  </p>
-
-  <p>
-    Mushroom spawn price: &#8377;150 per bottle or bag.
-    Contact us for availability and orders.
-  </p></div>
-<div><div class="box"><h3>Organic Oyster Mushrooms from USHASRI Farms</h3>
-
-  <p>
-    Explore our fresh oyster mushrooms, grown at
-    USHASRI Farms. Contact us for availability,
-    pricing and orders.
-  </p></div><div class="box"><h3>Our Mushroom Spawn Service Areas</h3>
-
-  <p>
-    We serve customers in Maddur, Maraliga, Mandya,
-    Nagamangala, Koppa, Besagarahalli, KM Doddi,
-    Channapatna, Ramanagara and Mysuru.
-  </p></div></div>
-</section>
-
-<section id="why"><div class="wrap">
-<h2>Why choose USHASRI Farms</h2>
+<section id="why"><div class="wrap"><p class="eyebrow">Why us</p><h2>Why choose USHASRI Farms</h2>
 <div class="why">
-<div><h3>Quality-focused cultivation</h3><p>Every batch is grown and checked with care.</p></div>
+<div><h3>Quality-focused</h3><p>Every batch is grown and checked with care.</p></div>
 <div><h3>Freshness</h3><p>Supplied fresh, so you taste the difference.</p></div>
-<div><h3>Premium products</h3><p>Mushrooms, spawn and country chicken we are proud to stand behind.</p></div>
-<div><h3>Natural farming values</h3><p>Respect for the land and for what we grow.</p></div>
-<div><h3>Direct from the farm</h3><p>Talk to us on WhatsApp or by phone. No middlemen in the conversation.</p></div>
+<div><h3>Premium products</h3><p>Mushrooms and spawn we are proud to stand behind.</p></div>
+<div><h3>Natural values</h3><p>Respect for the land and for what we grow.</p></div>
+<div><h3>Direct from the farm</h3><p>Talk to us on WhatsApp or by phone. No middlemen.</p></div>
 </div></div></section>
 
-<section id="contact"><div class="wrap grid">
-<div><h2>Contact and location</h2>
-<p><strong>USHASRI Farms</strong></p>
+<section id="contact" class="alt"><div class="wrap two">
+<div><p class="eyebrow">Contact</p><h2>Contact and location</h2>
+<p><strong>USHASRI Farms</strong><br>Maraliga, Maddur, Mandya, Karnataka</p>
 <ul class="lines"><li>Phone and WhatsApp: <a href="tel:+917353465926">7353465926</a></li>
-<li>Instagram: <a href="https://www.instagram.com/ushasrifarm/" target="_blank" rel="noopener">@ushasrifarm</a></li>
-<!-- TODO: add verified postal address and opening hours when you want them shown -->
-</ul>
-<div class="cta"><a class="btn btn-wa" data-wa href="https://wa.me/917353465926">WhatsApp order</a><a class="btn btn-light" href="tel:+917353465926">Call now</a></div></div>
-<div class="map" id="map">
-<!-- To embed: Google Maps > Share > Embed a map > copy the iframe src, then set it as MAP_EMBED_URL in the script -->
-<p>Find USHASRI Farms on Google Maps.</p><div><a class="btn btn-light" href="https://maps.app.goo.gl/KdheLdDYNBfFyMYt6" target="_blank" rel="noopener">Get Directions</a></div></div>
+<li>Instagram: <a href="https://www.instagram.com/ushasrifarm/" target="_blank" rel="noopener">@ushasrifarm</a></li></ul>
+<div class="cta"><a class="btn btn-main" data-wa href="https://wa.me/917353465926">WhatsApp order</a><a class="btn btn-out" href="tel:+917353465926">Call now</a></div></div>
+<div class="map" id="map"><div><p>Find USHASRI Farms on Google Maps.</p><p style="margin-top:.8rem"><a class="btn btn-out" href="https://maps.app.goo.gl/KdheLdDYNBfFyMYt6" target="_blank" rel="noopener">Get Directions</a></p></div></div>
 </div></section>
 
-<section id="feedback"><div class="wrap">
-<h2>Tell us how we did</h2>
+<section id="feedback"><div class="wrap"><h2>Tell us how we did</h2>
 <p>Your feedback helps us grow better mushrooms and serve you better. It takes a minute.</p>
-<a class="btn btn-dark" data-feedback href="#feedback" target="_blank" rel="noopener">Give Customer Feedback</a>
-</div></section>
+<a class="btn btn-light" data-feedback href="#feedback" target="_blank" rel="noopener">Give Customer Feedback</a></div></section>
 
 <section id="hero" aria-label="USHASRI Farms: scroll-controlled story of oyster mushrooms and Nati Koli">
 <div class="stick">
@@ -522,13 +365,12 @@ header{inset:0 0 auto;padding-bottom:18px;background:linear-gradient(#e8e7e8 65%
 
 <footer id="foot"><div class="wrap">
 <div class="grid">
-<div><h3>USHASRI Farms</h3><p>Tender Mushrooms. Pure &bull; Premium &bull; Organic.</p><p style="margin-top:1rem"><a class="btn btn-light" data-feedback href="#feedback" target="_blank" rel="noopener">Customer Feedback</a></p></div>
-<div><h3>Explore</h3><ul><li><a href="#about">About</a></li><li><a href="#products">Products</a></li><li><a href="#why">Why choose us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h3>USHASRI Farms</h3><p>Tender Mushrooms. Pure &bull; Premium &bull; Organic.</p><p style="margin-top:1rem"><a class="btn btn-light" data-feedback href="#feedback" target="_blank" rel="noopener" style="opacity:1">Customer Feedback</a></p></div>
+<div><h3>Explore</h3><ul><li><a href="#products">Products</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
 <div><h3>Connect</h3><ul><li><a href="tel:+917353465926">7353465926</a></li><li><a data-wa href="https://wa.me/917353465926">WhatsApp</a></li><li><a href="https://www.instagram.com/ushasrifarm/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://maps.app.goo.gl/KdheLdDYNBfFyMYt6" target="_blank" rel="noopener">Google Maps</a></li></ul></div>
 </div>
 <div class="copy"><span>&copy; <span id="yr">2026</span> USHASRI Farms. All rights reserved.</span></div>
 </div></footer>
-
 <a class="wa-float" data-wa href="https://wa.me/917353465926" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.7c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.7 10.7 0 1 1 16 26.700zm5.9-8c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2l-1 1.200c-.2.200-.4.200-.7.100-1.900-.9-3.100-1.700-4.300-3.700-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.900s1.200 3.400 1.400 3.600c.2.200 2.400 3.700 5.900 5.200 2.200.9 3 1 4.100.8.700-.1 1.900-.8 2.200-1.600.3-.8.3-1.400.2-1.600l-.5-.3z"/></svg></a>
 
 <script>
@@ -569,11 +411,14 @@ document.querySelectorAll('[data-home],.brand').forEach(a=>a.addEventListener('c
 <noscript><style>#hero{height:auto}.stick{position:relative;height:auto;padding:7rem 0 4rem}#scene,.vig,.veil,#chap,.skip,.prog,.hint{display:none}#intro,.nut{position:static;transform:none;opacity:1;max-width:none;width:auto;margin-top:2rem}.nut li{opacity:1}.sart{display:flex;gap:1.5rem}.sart svg{width:200px;height:160px}</style></noscript>
 <script>
 /* Photo slider: add a photo name to this list to show it */
-(()=>{const files=['farm-oyster-harvest.jpg','farm-oyster-cluster.jpg','mushroom-spawn.jpg','farm-oyster-gills.jpg','farm-oyster-growing.jpg','nati-koli.jpg','farm-oyster-closeup.jpg','farm-spawn-bags.jpg','oyster-mushroom-2.jpg'];
-Promise.all(files.map(n=>new Promise(done=>{const i=new Image();i.onload=()=>done(i);i.onerror=()=>done(null);i.alt='Photo from USHASRI Farms';i.src='assets/'+n}))).then(list=>{
-const found=list.filter(Boolean);if(!found.length)return;let set=found;while(set.length<6)set=set.concat(found);
-const t=document.getElementById('track');[...set,...set].forEach((img,k)=>{const c=img.cloneNode();if(k>=found.length)c.alt='';t.append(c)});
-t.style.setProperty('--t',set.length*5+'s')})})();
+(()=>{const files=['farm-oyster-harvest.jpg','farm-oyster-cluster.jpg','farm-oyster-growing.jpg','farm-oyster-closeup.jpg','farm-oyster-gills.jpg','farm-spawn-bags.jpg','oyster-mushroom-1.jpg','mushroom-spawn.jpg','oyster-mushroom-2.jpg'];
+const t=document.getElementById('track');
+files.forEach(n=>{const i=new Image();i.alt='Photo from USHASRI Farms';i.loading='lazy';i.onload=()=>t.append(i);i.src='assets/'+n});
+const step=()=>Math.max(260,t.clientWidth*.7);
+const go=d=>{const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;if(d>0&&end)t.scrollTo({left:0,behavior:'smooth'});else if(d<0&&t.scrollLeft<4)t.scrollTo({left:t.scrollWidth,behavior:'smooth'});else t.scrollBy({left:d*step(),behavior:'smooth'})};
+document.getElementById('next').onclick=()=>go(1);document.getElementById('prev').onclick=()=>go(-1);
+let hold=false;['mouseenter','focusin','touchstart'].forEach(e=>t.addEventListener(e,()=>hold=true,{passive:true}));['mouseleave','focusout'].forEach(e=>t.addEventListener(e,()=>hold=false));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)go(1)},4500)})();
 </script>
 </body>
 </html>
