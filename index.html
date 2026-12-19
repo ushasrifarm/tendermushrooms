@@ -129,8 +129,8 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 #koli{padding:2rem 0}.koli{display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:1rem 1.3rem;background:var(--soft)}
 .koli img{width:92px;height:92px;object-fit:cover;border-radius:14px}.koli div{flex:1;min-width:220px}.koli h3{font-size:1.25rem}.koli p{color:var(--muted);font-size:.95rem}
 .ctrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ctrack::-webkit-scrollbar{display:none}
-.ctrack img{height:clamp(260px,50vh,420px);width:auto;border-radius:14px;scroll-snap-align:start;flex:none}
-.cbtns{display:flex;gap:.6rem;margin-top:1rem}.cbtns button{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);font-size:1.2rem;cursor:pointer}.cbtns button:hover{background:var(--green);color:#fff}.cbtns .pp{font-size:.8rem;letter-spacing:-2px}
+.ctrack img{height:clamp(260px,50vh,420px);width:auto;border-radius:14px;scroll-snap-align:start;flex:none}.ctrack.live{overflow:hidden;scroll-snap-type:none}.ctrack .rail{display:flex;gap:12px;width:max-content;will-change:transform}
+.cbtns{display:flex;gap:.6rem;margin-top:1rem}.cbtns button{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);font-size:1.2rem;cursor:pointer}.cbtns button:hover{background:var(--green);color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.two p+p{margin-top:1rem}
 .facts{list-style:none;padding:0;display:grid;gap:.8rem}.facts li{border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;background:#fff;color:var(--muted);font-size:.95rem}.facts b{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin-top:1rem}.chips li{border:1px solid var(--line);background:#fff;padding:.3rem .9rem;border-radius:99px;font-size:.9rem}
@@ -254,7 +254,7 @@ footer h3{font-size:1.1rem;margin-bottom:.6rem}footer ul{list-style:none;padding
 <section id="gallery" aria-label="Photos from the farm"><div class="wrap">
 <p class="eyebrow">Gallery</p><h2>Photos from the farm</h2>
 <div class="ctrack" id="track" tabindex="0" role="region" aria-label="Farm photos"><img src="assets/farm-oyster-harvest.jpg" width="960" height="1280" alt="Freshly harvested oyster mushrooms"><img src="assets/farm-oyster-cluster.jpg" width="960" height="1280" alt="Oyster mushroom cluster"><img src="assets/farm-oyster-growing.jpg" width="960" height="1280" alt="Oyster mushrooms growing on bags"><img src="assets/farm-oyster-closeup.jpg" width="960" height="1280" alt="Close view of fresh oyster mushroom caps" loading="lazy"><img src="assets/farm-oyster-gills.jpg" width="960" height="1280" alt="Underside gills of oyster mushrooms" loading="lazy"><img src="assets/farm-spawn-bags.jpg" width="960" height="1280" alt="Mushroom spawn bags" loading="lazy"><img src="assets/oyster-mushroom-1.jpg" width="450" height="627" alt="Fresh oyster mushrooms" loading="lazy"><img src="assets/mushroom-spawn.jpg" width="960" height="719" alt="Mushroom spawn on shelves" loading="lazy"><img src="assets/oyster-mushroom-2.jpg" width="540" height="360" alt="Fresh oyster mushrooms from USHASRI Farms" loading="lazy"></div>
-<div class="cbtns"><button id="prev" aria-label="Previous photo">&larr;</button><button id="next" aria-label="Next photo">&rarr;</button><button id="pp" class="pp" aria-label="Pause slideshow">&#10074;&#10074;</button></div>
+<div class="cbtns"><button id="prev" aria-label="Previous photo">&larr;</button><button id="next" aria-label="Next photo">&rarr;</button></div>
 </div></section>
 
 <section id="about" class="alt"><div class="wrap two">
@@ -369,21 +369,45 @@ document.querySelectorAll('[data-home],.brand').forEach(a=>a.addEventListener('c
 </script>
 <noscript><style>#hero{height:auto}.stick{position:relative;height:auto;padding:7rem 0 4rem}#scene,.vig,.veil,#chap,.skip,.prog,.hint{display:none}#intro,.nut{position:static;transform:none;opacity:1;max-width:none;width:auto;margin-top:2rem}.nut li{opacity:1}.sart{display:flex;gap:1.5rem}.sart svg{width:200px;height:160px}</style></noscript>
 <script>
-/* Photo slider: photos are listed in the gallery section above. It slides by itself every 3.5 seconds.
-   Use the arrows to move manually (auto-slide waits 8 seconds), or the pause button to stop it. */
+/* Photo slider: endless, shuffled, never stops.
+   It picks up to MAX random photos from your repo's assets folder on every visit (add a photo to assets and it joins in).
+   EVERY = time between slides in milliseconds. SKIP = files that must never appear in the slider. */
 (()=>{const t=document.getElementById('track');if(!t)return;
-const pp=document.getElementById('pp');let playing=true,waitUntil=0;
-const step=()=>{const i=t.querySelector('img');return i?i.getBoundingClientRect().width+12:300};
-const go=d=>{const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-6;
-if(d>0&&end)t.scrollTo({left:0,behavior:'smooth'});
-else if(d<0&&t.scrollLeft<6)t.scrollTo({left:t.scrollWidth,behavior:'smooth'});
-else t.scrollBy({left:d*step(),behavior:'smooth'})};
-const wait=()=>{waitUntil=Date.now()+8000};
-document.getElementById('next').onclick=()=>{wait();go(1)};
-document.getElementById('prev').onclick=()=>{wait();go(-1)};
-['touchstart','pointerdown','keydown','wheel'].forEach(ev=>t.addEventListener(ev,wait,{passive:true}));
-pp.onclick=()=>{playing=!playing;pp.innerHTML=playing?'&#10074;&#10074;':'&#9654;';pp.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')};
-setInterval(()=>{if(playing&&!document.hidden&&Date.now()>waitUntil)go(1)},1500)})();
+const SKIP=['og-image.jpg'],MAX=12,EVERY=1500;
+const fallback=[...t.querySelectorAll('img')].map(i=>i.getAttribute('src'));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function list(){
+ const h=location.hostname;if(!h.endsWith('.github.io'))return fallback;
+ const owner=h.split('.')[0],seg=location.pathname.split('/')[1]||'',repo=(seg&&!seg.includes('.'))?seg:owner+'.github.io',key='ush-assets-'+repo;
+ try{const c=sessionStorage.getItem(key);if(c)return JSON.parse(c)}catch(e){}
+ try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);
+  const r=await fetch('https://api.github.com/repos/'+owner+'/'+repo+'/contents/assets',{signal:ac.signal});
+  if(!r.ok)return fallback;
+  const out=(await r.json()).filter(f=>f.type==='file'&&/\.(jpe?g|png|webp|avif)$/i.test(f.name)&&!SKIP.includes(f.name)).map(f=>'assets/'+encodeURIComponent(f.name));
+  if(!out.length)return fallback;
+  try{sessionStorage.setItem(key,JSON.stringify(out))}catch(e){}
+  return out}catch(e){return fallback}}
+const load=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.decoding='async';i.src=src});
+async function start(){
+ const pick=shuffle((await list()).slice()).slice(0,MAX);
+ const ims=(await Promise.all(pick.map(load))).filter(Boolean);
+ if(!ims.length)return;
+ const n=ims.length,rail=document.createElement('div');rail.className='rail';
+ const addSet=c=>ims.forEach(im=>{const e=new Image();e.src=im.src;e.width=im.naturalWidth;e.height=im.naturalHeight;e.alt=c?'':'Photo from USHASRI Farms';if(c)e.setAttribute('aria-hidden','true');rail.append(e)});
+ addSet(0);addSet(1);t.replaceChildren(rail);t.classList.add('live');
+ const pos=i=>rail.children[i].offsetLeft;
+ const ensure=()=>{let k=0;while(rail.scrollWidth-pos(n)<t.clientWidth&&k++<8)addSet(1)};
+ let idx=0;
+ const set=(i,anim)=>{rail.style.transition=anim?'transform .8s cubic-bezier(.4,0,.2,1)':'none';rail.style.transform='translateX('+(-pos(i))+'px)'};
+ ensure();set(0,false);
+ rail.addEventListener('transitionend',()=>{if(idx>=n){idx-=n;set(idx,false)}});
+ const next=()=>{idx++;set(idx,true)};
+ const prev=()=>{if(idx<=0){idx=n;set(idx,false);void rail.offsetWidth}idx--;set(idx,true)};
+ document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+ addEventListener('resize',()=>{ensure();set(idx,false)});
+ setInterval(()=>{if(!document.hidden)next()},EVERY)}
+const g=document.getElementById('gallery');
+if('IntersectionObserver' in window&&g){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();start()}},{rootMargin:'800px'});io.observe(g)}else start()})();
 </script>
 </body>
 </html>
