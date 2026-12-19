@@ -383,7 +383,7 @@ document.getElementById('next').onclick=()=>{wait();go(1)};
 document.getElementById('prev').onclick=()=>{wait();go(-1)};
 ['touchstart','pointerdown','keydown','wheel'].forEach(ev=>t.addEventListener(ev,wait,{passive:true}));
 pp.onclick=()=>{playing=!playing;pp.innerHTML=playing?'&#10074;&#10074;':'&#9654;';pp.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow')};
-setInterval(()=>{if(playing&&!document.hidden&&Date.now()>waitUntil)go(1)},3500)})();
+setInterval(()=>{if(playing&&!document.hidden&&Date.now()>waitUntil)go(1)},1500)})();
 </script>
 </body>
 </html>
