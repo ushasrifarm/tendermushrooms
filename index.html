@@ -330,6 +330,14 @@ body{overflow-x:clip}
 @media(hover:none){.btn:hover{transform:none}.why div:hover{padding-left:0;background:none}.card:not(.koli):hover>img{transform:translateY(var(--py,0px)) scale(1.22)}}
 @media(max-width:560px){.price{top:1rem;right:1rem;font-size:.8rem}.card .in{padding:1.4rem}.stats{gap:1.6rem}.cta .btn{flex:1 1 100%}.ctrack img{height:300px}}
 
+/* banner photo: centred and floating (not stuck to the bottom) */
+#banner{padding-bottom:5rem}
+.hgrid{align-items:center}
+.hgrid>div{padding-bottom:0}
+.hgrid>img{justify-self:center;width:min(100%,460px);border-radius:32px;box-shadow:0 34px 60px -24px rgba(0,0,0,.45);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -14px}}
+@media(max-width:860px){#banner{padding-bottom:3.5rem}.hgrid>img{aspect-ratio:4/3;border-radius:26px;width:100%}}
+@media(prefers-reduced-motion:reduce){.hgrid>img{animation:none}}
 /* ===== THEME LAYER: only active when the theme script adds .th (each section has its own palette) ===== */
 .th{--mu:color-mix(in srgb,var(--fg) 64%,var(--bg));--ln:color-mix(in srgb,var(--fg) 18%,var(--bg));--sf:color-mix(in srgb,var(--fg) 8%,var(--bg))}
 #banner.th,#products.th,#order.th,#gallery.th,#about.th,#why.th,#contact.th,#feedback.th,.ticker.th,footer.th{background:var(--bg);color:var(--fg)}
